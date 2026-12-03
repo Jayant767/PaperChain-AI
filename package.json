@@ -1,0 +1,7 @@
+{
+  "name": "paperchain-ai",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {"dev": "concurrently \"npm:dev:backend\" \"npm:dev:frontend\"", "dev:frontend": "npm --prefix frontend run dev", "dev:backend": "npm --prefix backend run dev", "dev:ai": "cd ai-service && uvicorn app.main:app --reload --port 8000", "chain": "cd contracts && npx hardhat node", "deploy:local": "cd contracts && npx hardhat run scripts/deploy.js --network localhost", "install:all": "npm install && npm --prefix frontend install && npm --prefix backend install && cd contracts && npm install"},
+  "devDependencies": {"concurrently": "^9.1.2"}
+}
